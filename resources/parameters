@@ -274,6 +274,8 @@ age_pred_SD="5"
 qc1_ewas_stats="${home_directory}/results/01/qc1_ewas_stats"
 qc1_ewas_report="${home_directory}/results/01/qc1_ewas_report"
 
+lmekin_ewas_test_output_file="${home_directory}/results/01/lmekin_test"
+
 # meth PCs QC1
 meth_pcs_scree_plot="${home_directory}/results/01/meth_pcs_scree_plot"
 meth_pcs_PC1PC2_plot="${home_directory}/results/01/meth_pcs_PC1PC2_plot"
