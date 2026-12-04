@@ -24,7 +24,7 @@ echo "Starting analysis: $(date +"%H:%M:%S")"
 		  "mcigarette"
 
 	echo "Running lmekin - random cpgs"
-	Rscript --verbose resources/methylation/lmekin_ewas_test.R \
+	${R_directory}Rscript --verbose resources/methylation/lmekin_ewas_test.R \
   		"${grmfile_all}" \
   		"${methylation_no_outliers_ewas}" \
   		"${updated_phenotype_file}" \
@@ -38,7 +38,7 @@ echo "Starting analysis: $(date +"%H:%M:%S")"
 
 
 	echo "Running evaluation"
-	Rscript --verbose resources/methylation/lmekin_ewas_test_evaluation.R \
+	${R_directory}Rscript --verbose resources/methylation/lmekin_ewas_test_evaluation.R \
 		"${lmekin_ewas_test_output_file}" \
 		"${qc1_ewas_stats}"\
   	"${lmekin_ewas_test_output_file}" \
