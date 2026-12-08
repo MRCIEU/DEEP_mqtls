@@ -251,6 +251,8 @@ untransformed_methylation_adjusted_pcs="${home_directory}/processed_data/methyla
 methylation_subset="${home_directory}/processed_data/methylation_data/methylation_subset"
 outlier_count="${home_directory}/processed_data/methylation_data/outlier_count.txt"
 
+cpg_from_hla="${scripts_directory}/resources/methylation/cpg_hlaregion_nosuffix.csv"
+
 # Smoking prediction
 methylation_processed_dir="${home_directory}/processed_data/methylation_data"
 smoking_pred="${methylation_processed_dir}/smoking_prediction"

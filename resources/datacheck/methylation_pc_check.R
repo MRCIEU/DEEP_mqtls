@@ -20,6 +20,8 @@ methylation_array <- arguments[12]
 if (is.na(methylation_array) || !methylation_array %in% c("450k", "epic", "epic2")) {
   stop("Supply methylation_array (450k, epic, or epic2) as argument 12.")
 }
+cpg_from_hla <- arguments[13]
+cpg_hla_list <- read.csv(cpg_from_hla, header = TRUE, stringsAsFactors = FALSE)$cpg
 
 suppressPackageStartupMessages(library(meffil))
 suppressPackageStartupMessages(library(viridis))
@@ -106,7 +108,12 @@ for (cellcount_panel in cellcount_panel_prefixes) {
 
   # Create PC matrix to test PC associations (probe.range means take that number of 
   # the most variable probes)
-  pcs <- meffil.methylation.pcs(norm.beta,probe.range=10000,full.obj=T)
+  # remove CpGs in the HLA region from the PCA input
+  pcs <- meffil.methylation.pcs(
+    norm.beta[!(rownames(norm.beta) %in% cpg_hla_list), , drop = FALSE],
+    probe.range = 10000,
+    full.obj = TRUE
+  )
 
   # The PCA input is the same for every cell-count panel: plot loadings once.
   if (cellcount_panel == cellcount_panel_prefixes[1]) {
