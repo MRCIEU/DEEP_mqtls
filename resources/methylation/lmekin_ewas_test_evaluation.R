@@ -56,31 +56,25 @@ joint_df25[joint_df25$pval_all.y < 0.05/nrow(joint_df25),]
 cor(joint_df25$coefficient, joint_df25$beta)
 
 cor_xy <- cor(joint_df25$coefficient, joint_df25$beta)
-#jpeg(filename = paste0(output_path,"effect_plot_meffil_vs_lmekin_top_smoking_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-coefficient_plot <- plot(joint_df25$coefficient, joint_df25$beta,
-     main = paste("meffil vs lmekin top 25 effect sizes,\ncor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$beta ~ joint_df25$coefficient), col="blue"))
-#dev.off()
-
+coefficient_plot <- ggplot() +
+  geom_point(data=joint_df, aes(x=coefficient,y=beta), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin top 25 effect sizes,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
+  
 cor_xy <- cor(joint_df25$p.value, joint_df25$p)
-#jpeg(filename = paste0(output_path,"pval_plot_meffil_vs_lmekin_top_smoking_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-p_plot <- plot(joint_df25$p.value, joint_df25$p,
-     main = paste("meffil vs lmekin top 25 p values,\ncor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$p ~ joint_df25$p.value), col="blue"))
-#dev.off()
+p_plot <- ggplot() +
+  geom_point(data=p.value, aes(x=coefficient,y=p), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin top 25 p values,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
 
 cor_xy <- cor(joint_df25$coefficient.se, joint_df25$SE)
-#jpeg(filename = paste0(output_path,"SE_plot_meffil_vs_lmekin_top_smoking_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-se_plot <- plot(joint_df25$coefficient.se, joint_df25$SE,
-     main = paste("meffil vs lmekin top 25 standard errors,\ncor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$SE ~ joint_df25$coefficient.se), col="blue"))
-#dev.off()
+se_plot <- ggplot() +
+  geom_point(data=p.value, aes(x=coefficient.se,y=SE), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin top 25 standard errors,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
 
 jpeg(filename = paste0(output_path,"_meffil_vs_lmekin_top_smoking_ewas_plots.jpg"),width = 8, height = 8, units = "in", res = 600)
 makeplots <- ggarrange(plotlist=c(coefficient_plot,p_plot,se_plot), ncol = 2, nrow = 2)
@@ -160,32 +154,30 @@ joint_df25[joint_df25$pval_all.y < 0.05/nrow(joint_df25),]
 cor(joint_df25$coefficient, joint_df25$beta)
 
 cor_xy <- cor(joint_df25$coefficient, joint_df25$beta)
-#jpeg(filename = paste0(output_path,"effect_plot_meffil_vs_random_lmekin_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-coefficient_plot <- plot(joint_df25$coefficient, joint_df25$beta,
-     main = paste("meffil vs random lmekin top \n25 effect sizes, cor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$beta ~ joint_df25$coefficient), col="blue"))
-#dev.off()
+coefficient_plot <- ggplot() +
+  geom_point(data=joint_df, aes(x=coefficient,y=beta), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin random effect sizes,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
 
 cor_xy <- cor(joint_df25$p.value, joint_df25$p)
-#jpeg(filename = paste0(output_path,"pval_plot_meffil_vs_random_lmekin_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-p_plot <- plot(joint_df25$p.value, joint_df25$p,
-     main = paste("meffil vs lmekin top 25 p values,\ncor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$p ~ joint_df25$p.value), col="blue"))
-#dev.off()
+p_plot <- ggplot() +
+  geom_point(data=joint_df, aes(x=p.value,y=p), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin random p values,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
 
 cor_xy <- cor(joint_df25$coefficient.se, joint_df25$SE)
-#jpeg(filename = paste0(output_path,"SE_plot_meffil_vs_random_lmekin_ewas.jpg"),width = 8, height = 8, units = "in", res = 600)
-se_plot <- plot(joint_df25$coefficient.se, joint_df25$SE,
-     main = paste("meffil vs lmekin top 25 standard errors,\ncor =",cor_xy),
-     xlab = "meffil", ylab = "lmekin", asp=1, 
-     #xlim = c(-0.03,0.05), ylim = c(-0.03,0.05), 
-     abline(lm(joint_df25$SE ~ joint_df25$coefficient.se), col="blue"))
-#dev.off()
+se_plot <- ggplot() +
+  geom_point(data=coefficient.se, aes(x=p.value,y=SE), colour="#1F968BFF")+
+  labs(title=paste0("meffil vs lmekin random standard errors,\ncor =",cor_xy))+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme_minimal()
 
+jpeg(filename = paste0(output_path,"_meffil_vs_lmekin_top_smoking_ewas_plots.jpg"),width = 8, height = 8, units = "in", res = 600)
+makeplots <- ggarrange(plotlist=c(coefficient_plot,p_plot,se_plot), ncol = 2, nrow = 2)
+print(makeplots)
+dev.off()
 
 
 top_range <- c(10,25,50,100,200)
