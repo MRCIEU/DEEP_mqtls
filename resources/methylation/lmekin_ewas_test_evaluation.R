@@ -64,14 +64,14 @@ coefficient_plot <- ggplot() +
   
 cor_xy <- cor(joint_df25$p.value, joint_df25$p)
 p_plot <- ggplot() +
-  geom_point(data=p.value, aes(x=coefficient,y=p), colour="#1F968BFF")+
+  geom_point(data=joint_df, aes(x=p.value,y=p), colour="#1F968BFF")+
   labs(title=paste0("meffil vs lmekin top 25 p values,\ncor =",cor_xy))+
   geom_smooth(method = "lm", se = FALSE)+
   theme_minimal()
 
 cor_xy <- cor(joint_df25$coefficient.se, joint_df25$SE)
 se_plot <- ggplot() +
-  geom_point(data=p.value, aes(x=coefficient.se,y=SE), colour="#1F968BFF")+
+  geom_point(data=joint_df, aes(x=coefficient.se,y=SE), colour="#1F968BFF")+
   labs(title=paste0("meffil vs lmekin top 25 standard errors,\ncor =",cor_xy))+
   geom_smooth(method = "lm", se = FALSE)+
   theme_minimal()
@@ -167,9 +167,9 @@ p_plot <- ggplot() +
   geom_smooth(method = "lm", se = FALSE)+
   theme_minimal()
 
-cor_xy <- cor(joint_df25$coefficient.se, joint_df25$SE)
+cor_xy <- cor(p.value$coefficient.se, joint_df25$SE)
 se_plot <- ggplot() +
-  geom_point(data=coefficient.se, aes(x=p.value,y=SE), colour="#1F968BFF")+
+  geom_point(data=joint_df, aes(x=p.value,y=SE), colour="#1F968BFF")+
   labs(title=paste0("meffil vs lmekin random standard errors,\ncor =",cor_xy))+
   geom_smooth(method = "lm", se = FALSE)+
   theme_minimal()
